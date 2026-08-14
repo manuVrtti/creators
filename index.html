@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creators Enterprise | Global Staffing &amp; Talent Solutions</title>
+<meta name="description" content="Creators Enterprise: a decade of full-stack staffing and placement expertise across US & India, specializing in Healthcare and Insurance domains.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0d1117;
+    --ink-2:#3c4650;
+    --muted:#6e7781;
+    --hair:#e6e8eb;
+    --bg:#ffffff;
+    --bg-soft:#f7f8fa;
+    --accent:#0a6e6d;
+    --accent-ink:#08514f;
+    --accent-soft:#eaf4f3;
+    --dark:#0b1220;
+    --radius:16px;
+    --shadow-sm:0 1px 2px rgba(13,17,23,.05);
+    --shadow-md:0 12px 32px -12px rgba(13,17,23,.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.6;
+    font-feature-settings:'ss01','cv05';
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  h1,h2,h3,h4{line-height:1.15;letter-spacing:-0.022em;color:var(--ink);font-weight:700;}
+  section{padding:62px 0;}
+  .container{max-width:1120px;margin:0 auto;padding:0 28px;}
+  .eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:12px;display:block;}
+  .section-title{font-size:clamp(1.7rem,3.4vw,2.5rem);margin-bottom:16px;letter-spacing:-0.03em;}
+  .section-sub{color:var(--muted);max-width:600px;font-size:1.06rem;margin-bottom:44px;}
+  .center{text-align:center;}
+  .center .section-sub{margin-left:auto;margin-right:auto;}
+
+  .icon{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;display:block;}
+
+  /* ---------- Nav ---------- */
+  nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.82);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid rgba(13,17,23,.06);}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px;}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:1.02rem;letter-spacing:-0.01em;}
+  .logo-mark{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--accent) 0%,#0b8a88 100%);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .logo-mark svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  .nav-links{display:flex;gap:30px;list-style:none;align-items:center;}
+  .nav-links a:not(.btn){text-decoration:none;color:var(--ink-2);font-size:.88rem;font-weight:500;transition:color .15s;}
+  .nav-links a:not(.btn):hover{color:var(--ink);}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;padding:13px 26px;border-radius:999px;text-decoration:none;font-weight:600;border:none;font-size:.92rem;cursor:pointer;transition:transform .15s,background .15s,box-shadow .15s;font-family:inherit;letter-spacing:-0.01em;}
+  .btn:hover{background:#1d2733;transform:translateY(-1px);box-shadow:var(--shadow-md);}
+  .btn-accent{background:var(--accent);}
+  .btn-accent:hover{background:var(--accent-ink);}
+  .btn-ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--hair);}
+  .btn-ghost:hover{background:var(--bg-soft);box-shadow:inset 0 0 0 1.5px #d2d6db;}
+  .nav-cta{padding:9px 18px;font-size:.84rem;}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:50px 0 96px;position:relative;overflow:hidden;background:
+    radial-gradient(900px 480px at 85% -10%, rgba(10,110,109,.09), transparent 60%),
+    radial-gradient(700px 420px at 0% 110%, rgba(10,110,109,.06), transparent 55%),
+    var(--bg);}
+  .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:64px;align-items:center;}
+  .hero-kicker{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;font-weight:600;color:var(--accent-ink);background:var(--accent-soft);padding:7px 16px;border-radius:999px;margin-bottom:28px;}
+  .hero-kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);}
+  .hero h1{font-size:clamp(2.3rem,4.6vw,3.5rem);font-weight:800;letter-spacing:-0.04em;margin-bottom:22px;}
+  .hero h1 .grad{
+    background:linear-gradient(100deg,var(--accent) 0%,#0e9e9c 30%,#16b8b5 50%,#0e9e9c 70%,var(--accent) 100%);
+    background-size:220% 100%;
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+    animation:grad-sheen 9s ease-in-out 1.2s infinite;}
+  @keyframes grad-sheen{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}
+
+  /* underline draws in under the accent line, once */
+  .grad-wrap{position:relative;display:inline-block;}
+  .grad-wrap::after{
+    content:"";position:absolute;left:0;right:.08em;bottom:.02em;height:.06em;border-radius:99px;
+    background:linear-gradient(90deg,var(--accent),#16b8b5);opacity:.22;
+    transform:scaleX(0);transform-origin:left;
+    animation:underline-in .9s cubic-bezier(.22,.8,.3,1) .8s forwards;}
+  @keyframes underline-in{to{transform:scaleX(1);}}
+  .hero p{font-size:1.1rem;max-width:540px;color:var(--muted);margin-bottom:36px;}
+  .hero-btns{display:flex;gap:14px;flex-wrap:wrap;}
+  .hero-tags{display:grid;grid-template-columns:repeat(2,minmax(0,max-content));gap:10px;margin-top:38px;}
+  .tag{display:inline-flex;align-items:center;gap:8px;font-size:.83rem;font-weight:500;color:var(--ink-2);background:#fff;border:1px solid var(--hair);padding:9px 15px;border-radius:999px;box-shadow:var(--shadow-sm);white-space:nowrap;}
+  .tag .icon{width:15px;height:15px;color:var(--accent);flex-shrink:0;}
+  @media(max-width:440px){.hero-tags{grid-template-columns:1fr;}}
+
+  /* ---------- Hero visual (recruitment pipeline mock) ---------- */
+  .hero-visual{position:relative;justify-self:end;width:100%;max-width:470px;}
+  .hero-visual::before{
+    content:"";position:absolute;inset:-56px -40px -48px -56px;z-index:0;border-radius:28px;
+    background-image:linear-gradient(rgba(13,17,23,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(13,17,23,.055) 1px,transparent 1px);
+    background-size:26px 26px;
+    -webkit-mask-image:radial-gradient(closest-side at 55% 45%,#000 45%,transparent 100%);
+    mask-image:radial-gradient(closest-side at 55% 45%,#000 45%,transparent 100%);
+  }
+  .hv-card{position:relative;z-index:1;background:#fff;border:1px solid var(--hair);border-radius:18px;box-shadow:0 28px 60px -28px rgba(13,17,23,.28),0 2px 6px rgba(13,17,23,.04);}
+  .hv-main{padding:22px 22px 18px;}
+  .hv-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--hair);}
+  .hv-role{font-size:.95rem;font-weight:700;letter-spacing:-0.015em;color:var(--ink);}
+  .hv-meta{font-size:.76rem;color:var(--muted);margin-top:3px;}
+  .hv-live{display:inline-flex;align-items:center;gap:6px;font-size:.7rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent-ink);background:var(--accent-soft);padding:5px 10px;border-radius:999px;white-space:nowrap;}
+  .hv-live .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);}
+
+  .hv-row{display:flex;align-items:center;gap:13px;padding:14px 0;border-bottom:1px solid var(--hair);}
+  .hv-av{width:36px;height:36px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.74rem;font-weight:700;letter-spacing:.02em;color:#fff;background:linear-gradient(135deg,#12333f,#0a6e6d);}
+  .hv-row:nth-child(3) .hv-av{background:linear-gradient(135deg,#1b2c3d,#12707c);}
+  .hv-row:nth-child(4) .hv-av{background:linear-gradient(135deg,#243447,#0e8a78);}
+  .hv-info{flex:1;min-width:0;}
+  .hv-name{font-size:.87rem;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:6px;}
+  .hv-name .icon{width:13px;height:13px;color:var(--accent);flex-shrink:0;}
+  .hv-skills{font-size:.74rem;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .hv-score{text-align:right;flex-shrink:0;width:62px;}
+  .hv-pct{font-size:.82rem;font-weight:700;color:var(--ink);letter-spacing:-0.02em;}
+  .hv-bar{height:3px;border-radius:999px;background:var(--hair);margin-top:5px;overflow:hidden;}
+  .hv-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),#0e9e9c);}
+
+  .hv-funnel{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding-top:16px;}
+  .hv-stage{text-align:center;position:relative;}
+  .hv-stage + .hv-stage::before{content:"";position:absolute;left:-3px;top:18%;height:64%;width:1px;background:var(--hair);}
+  .hv-stage-num{font-size:.95rem;font-weight:700;letter-spacing:-0.03em;color:var(--ink);}
+  .hv-stage-num.is-accent{color:var(--accent);}
+  .hv-stage-label{font-size:.63rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-top:2px;}
+
+  .hv-float{position:absolute;display:flex;align-items:center;gap:11px;padding:13px 16px;border-radius:14px;}
+  .hv-float .hv-fi{width:32px;height:32px;border-radius:9px;background:var(--accent-soft);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .hv-float .hv-fi .icon{width:16px;height:16px;}
+  .hv-float-t{font-size:.82rem;font-weight:700;color:var(--ink);letter-spacing:-0.015em;line-height:1.2;}
+  .hv-float-s{font-size:.7rem;color:var(--muted);margin-top:2px;}
+  .hv-float-a{top:-26px;right:0;animation:hv-drift 7s ease-in-out infinite;}
+  .hv-float-b{bottom:-24px;left:0;animation:hv-drift 7s ease-in-out infinite reverse;}
+  @keyframes hv-drift{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+  @media(prefers-reduced-motion:reduce){.hv-float-a,.hv-float-b{animation:none;}}
+
+  @media(max-width:1040px){
+    .hero-grid{gap:44px;}
+  }
+  @media(max-width:940px){
+    .hero-grid{grid-template-columns:1fr;gap:56px;}
+    .hero p{max-width:620px;}
+    .hero-visual{justify-self:center;max-width:440px;}
+    .hero-visual::before{inset:-32px -20px;}
+    .hv-float-a{top:-22px;}
+    .hv-float-b{bottom:-22px;}
+  }
+  @media(max-width:520px){
+    .hv-float{display:none;}
+    .hv-score{width:52px;}
+  }
+
+  /* ---------- Stats ---------- */
+  .stats{border-top:1px solid rgba(10,110,109,.11);border-bottom:1px solid rgba(10,110,109,.11);
+    padding:0;position:relative;overflow:hidden;
+    background:
+      radial-gradient(880px 320px at 50% -12%, rgba(10,110,109,.09), transparent 70%),
+      linear-gradient(180deg,#fafdfc 0%,#f3f9f8 100%);}
+  /* accent hairline along the top edge */
+  .stats::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;opacity:.5;
+    background:linear-gradient(90deg,transparent,var(--accent) 20%,#16b8b5 50%,var(--accent) 80%,transparent);}
+  .stats-grid{display:grid;grid-template-columns:repeat(5,1fr);position:relative;}
+  .stat{padding:44px 20px;text-align:center;position:relative;}
+  .stat + .stat::before{background:rgba(10,110,109,.13);}
+  .stat + .stat::before{content:"";position:absolute;left:0;top:28%;height:44%;width:1px;background:var(--hair);}
+  .stat-num{font-size:2.45rem;font-weight:800;letter-spacing:-0.04em;color:var(--ink);
+    font-variant-numeric:tabular-nums;font-feature-settings:'tnum';}
+  .stat-num em{font-style:normal;color:var(--accent);}
+  .stat-label{color:var(--ink-2);font-size:.85rem;margin-top:4px;font-weight:500;}
+  @media(max-width:860px){
+    .stats-grid{grid-template-columns:repeat(2,1fr);}
+    .stat + .stat::before{display:none;}
+    .stat{padding:28px 12px;}
+    .stat:last-child{grid-column:1/-1;border-top:1px solid var(--hair);}
+  }
+
+  /* ---------- Cards ---------- */
+  .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px;}
+  .card{background:#fff;border:1px solid var(--hair);border-radius:var(--radius);padding:34px 30px;transition:box-shadow .25s,transform .25s,border-color .25s;}
+  .card:hover{box-shadow:var(--shadow-md);transform:translateY(-3px);border-color:#d8dce1;}
+  .card h3{font-size:1.1rem;margin-bottom:10px;letter-spacing:-0.015em;}
+  .card p{color:var(--muted);font-size:.94rem;}
+  .card-icon{width:48px;height:48px;border-radius:13px;background:var(--accent-soft);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;margin-bottom:22px;}
+
+  /* ---------- Tech ---------- */
+  .tech-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;}
+  .tech-card{background:#fff;border:1px solid var(--hair);border-radius:14px;padding:24px;display:flex;gap:16px;align-items:flex-start;transition:box-shadow .2s,border-color .2s;}
+  .tech-card:hover{box-shadow:var(--shadow-md);border-color:#d8dce1;}
+  .tech-icon{width:40px;height:40px;border-radius:10px;background:var(--bg-soft);color:var(--ink-2);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .tech-icon .icon{width:19px;height:19px;}
+  .tech-card h4{font-size:.96rem;margin-bottom:3px;letter-spacing:-0.01em;}
+  .tech-card p{color:var(--muted);font-size:.84rem;line-height:1.5;}
+
+  .databricks{margin-top:32px;background:var(--dark);color:#fff;border-radius:20px;padding:44px 48px;display:flex;align-items:center;gap:32px;flex-wrap:wrap;position:relative;overflow:hidden;}
+  .databricks::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 90% 0%,rgba(14,158,156,.22),transparent 60%);pointer-events:none;}
+  .databricks-icon{width:56px;height:56px;border-radius:15px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;color:#3ed4d1;flex-shrink:0;position:relative;}
+  .databricks-body{flex:1;min-width:280px;position:relative;}
+  .databricks h3{color:#fff;font-size:1.22rem;margin-bottom:6px;letter-spacing:-0.02em;}
+  .databricks p{color:#9aa7b5;font-size:.95rem;margin:0;max-width:560px;}
+  .databricks .btn{position:relative;background:#fff;color:var(--ink);}
+  .databricks .btn:hover{background:#e9edf1;}
+
+  /* ---------- Process ---------- */
+  .process{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:16px;}
+  .step{background:#fff;border:1px solid var(--hair);border-radius:14px;padding:26px 22px;}
+  .step-num{font-size:.76rem;font-weight:700;letter-spacing:.1em;color:var(--accent);margin-bottom:14px;}
+  .step h4{font-size:.95rem;margin-bottom:5px;letter-spacing:-0.01em;}
+  .step p{font-size:.83rem;color:var(--muted);line-height:1.5;}
+
+  /* ---------- Clients ---------- */
+  .logo-marquee{position:relative;overflow:hidden;padding:6px 0;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);}
+  .marquee-track{display:flex;width:max-content;animation:marquee 46s linear infinite;}
+  .logo-marquee:hover .marquee-track{animation-play-state:paused;}
+  @keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  .client-pill{flex-shrink:0;margin-right:16px;display:inline-flex;align-items:center;gap:12px;
+    background:#fff;border:1px solid var(--hair);border-radius:14px;
+    padding:20px 32px;font-size:1.02rem;font-weight:700;letter-spacing:.02em;color:var(--muted);
+    box-shadow:var(--shadow-sm);white-space:nowrap;
+    transition:color .25s,border-color .25s,box-shadow .25s,transform .25s;}
+  .client-pill:hover{color:var(--ink);border-color:#d8dce1;box-shadow:var(--shadow-md);transform:translateY(-3px);}
+  .client-logo{width:24px;height:24px;object-fit:contain;opacity:.7;transition:opacity .25s;}
+  .client-pill:hover .client-logo{opacity:1;}
+  .marquee-note{text-align:center;font-size:.82rem;color:var(--muted);margin-top:34px;}
+
+  @media(max-width:640px){.client-pill{padding:18px 30px;font-size:.98rem;margin-right:12px;}}
+  @media(prefers-reduced-motion:reduce){
+    .marquee-track{animation:none;flex-wrap:wrap;justify-content:center;width:100%;gap:14px;}
+    .client-pill{margin-right:0;}
+    .client-pill.dupe{display:none;}
+    .logo-marquee{-webkit-mask-image:none;mask-image:none;}
+  }
+
+  /* ---------- Testimonials ---------- */
+  .t-card{background:#fff;border:1px solid var(--hair);border-radius:var(--radius);padding:34px 30px;display:flex;flex-direction:column;}
+  .t-quote-mark{color:var(--accent);margin-bottom:16px;}
+  .t-quote-mark svg{width:26px;height:26px;fill:currentColor;}
+  .t-quote{color:var(--ink-2);font-size:.95rem;flex:1;line-height:1.65;}
+  .t-person{margin-top:26px;display:flex;align-items:center;gap:13px;padding-top:22px;border-top:1px solid var(--hair);}
+  .t-avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#12333f,#0a6e6d);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:.82rem;flex-shrink:0;}
+  .t-name{font-weight:600;font-size:.9rem;color:var(--ink);}
+  .t-role{font-size:.78rem;color:var(--muted);}
+
+  /* ---------- Contact ---------- */
+  .contact{background:var(--dark);color:#fff;position:relative;overflow:hidden;}
+  .contact::before{content:"";position:absolute;inset:0;background:radial-gradient(800px 400px at 10% 0%,rgba(14,158,156,.14),transparent 55%);pointer-events:none;}
+  .contact .container{position:relative;}
+  .contact .section-title{color:#fff;}
+  .contact .eyebrow{color:#3ed4d1;}
+  .contact .section-sub{color:#9aa7b5;margin-bottom:40px;}
+  .contact-wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:64px;align-items:start;}
+  .info-item{display:flex;gap:16px;margin-bottom:26px;}
+  .info-icon{width:42px;height:42px;border-radius:11px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:#3ed4d1;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .info-icon .icon{width:18px;height:18px;}
+  .info-item h4{color:#fff;font-size:.92rem;margin-bottom:2px;font-weight:600;}
+  .info-item p{color:#9aa7b5;font-size:.88rem;line-height:1.55;}
+
+  form{background:#fff;border-radius:20px;padding:38px 36px;color:var(--ink);box-shadow:0 24px 64px -24px rgba(0,0,0,.5);}
+  form h3{color:var(--ink);margin-bottom:22px;font-size:1.18rem;letter-spacing:-0.02em;}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  label{display:block;font-size:.8rem;font-weight:600;margin:14px 0 6px;color:var(--ink-2);}
+  input,select,textarea{width:100%;padding:12px 14px;border:1.5px solid var(--hair);border-radius:10px;font-size:.92rem;font-family:inherit;background:#fff;color:var(--ink);transition:border-color .15s,box-shadow .15s;}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(10,110,109,.12);}
+  input::placeholder,textarea::placeholder{color:#a8b0b8;}
+  form .btn{width:100%;justify-content:center;margin-top:24px;background:var(--accent);}
+  form .btn:hover{background:var(--accent-ink);}
+  .form-note{font-size:.76rem;color:var(--muted);margin-top:14px;text-align:center;}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--dark);color:#7b8794;padding:0 0 44px;font-size:.85rem;}
+  .footer-inner{border-top:1px solid rgba(255,255,255,.08);padding-top:36px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;}
+  footer a{color:#b8c2cc;text-decoration:none;}
+  footer a:hover{color:#fff;}
+  .footer-brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:600;}
+
+  /* ---------- Motion ---------- */
+  .reveal{opacity:0;transform:translateY(18px);
+    transition:opacity .65s cubic-bezier(.22,.8,.3,1),transform .65s cubic-bezier(.22,.8,.3,1);}
+  .reveal.visible{opacity:1;transform:none;}
+
+  /* hero entrance */
+  @keyframes rise{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
+  .hero-copy > *{animation:rise .75s cubic-bezier(.22,.8,.3,1) both;}
+  .hero-copy > *:nth-child(1){animation-delay:.05s;}
+  .hero-copy > *:nth-child(2){animation-delay:.14s;}
+  .hero-copy > *:nth-child(3){animation-delay:.23s;}
+  .hero-copy > *:nth-child(4){animation-delay:.32s;}
+  .hero-copy > *:nth-child(5){animation-delay:.41s;}
+  .hero-visual{animation:rise .85s cubic-bezier(.22,.8,.3,1) .3s both;}
+
+  /* nav reacts to scroll */
+  nav{transition:box-shadow .3s ease,background .3s ease;}
+  nav.scrolled{background:rgba(255,255,255,.92);box-shadow:0 8px 28px -18px rgba(13,17,23,.4);}
+
+  /* reading-progress bar along the nav's bottom edge */
+  .scroll-progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;transform:scaleX(0);transform-origin:left;
+    background:linear-gradient(90deg,var(--accent),#0e9e9c);transition:transform .12s linear;}
+
+  /* nav link underline + scroll-spy */
+  .nav-links a:not(.btn){position:relative;}
+  .nav-links a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:2px;border-radius:2px;
+    background:var(--accent);transform:scaleX(0);transform-origin:left;
+    transition:transform .3s cubic-bezier(.22,.8,.3,1);}
+  .nav-links a:not(.btn):hover::after,.nav-links a.active::after{transform:scaleX(1);}
+  .nav-links a.active{color:var(--ink);}
+
+  /* button arrow drifts on hover */
+  .btn .icon{transition:transform .25s cubic-bezier(.22,.8,.3,1);}
+  .btn:hover .icon{transform:translateX(3px);}
+
+  /* card / tile hover motion */
+  .card-icon{transition:background .3s,color .3s,transform .3s;}
+  .card:hover .card-icon{background:var(--accent);color:#fff;transform:translateY(-2px);}
+  .tech-icon{transition:background .25s,color .25s;}
+  .tech-card:hover .tech-icon{background:var(--accent-soft);color:var(--accent-ink);}
+  .step{transition:box-shadow .25s,transform .25s,border-color .25s;}
+  .step:hover{box-shadow:var(--shadow-md);transform:translateY(-3px);border-color:#d8dce1;}
+  .t-card{transition:box-shadow .25s,transform .25s,border-color .25s;}
+  .t-card:hover{box-shadow:var(--shadow-md);transform:translateY(-3px);border-color:#d8dce1;}
+  .info-icon{transition:background .25s,border-color .25s,transform .25s;}
+  .info-item:hover .info-icon{background:rgba(62,212,209,.14);border-color:rgba(62,212,209,.3);transform:translateY(-2px);}
+  label{transition:color .15s;}
+
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;
+      transition-duration:.001ms!important;scroll-behavior:auto!important;}
+  }
+
+  @media(max-width:860px){
+    section{padding:60px 0;}
+    .hero{padding:72px 0 64px;}
+    .contact-wrap{grid-template-columns:1fr;gap:44px;}
+    .nav-links li:not(:last-child){display:none;}
+    .databricks{padding:34px 28px;}
+    .form-row{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<!-- SVG icon library -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8.6-7 10-4-1.4-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-cycle" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 4v5h-5"/></symbol>
+    <symbol id="i-grad" viewBox="0 0 24 24"><path d="M12 4L2 9l10 5 10-5-10-5z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M7 9l3.5 3L7 15M12.5 15H17"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5V12c0 1.7 3.6 3 8 3s8-1.3 8-3V5.5"/><path d="M4 12v6.5c0 1.7 3.6 3 8 3s8-1.3 8-3V12"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.4-9A6 6 0 0 1 18.2 10 4 4 0 0 1 17.5 18H7z"/></symbol>
+    <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4.5" y="8" width="15" height="11" rx="3"/><path d="M12 8V4.5M12 4.5a1.5 1.5 0 1 0-.01 0z"/><circle cx="9" cy="13" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="13" r="1" fill="currentColor" stroke="none"/><path d="M9.5 16.5h5"/></symbol>
+    <symbol id="i-cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8l1.2 2.6 2.8-.6 1 2.7 2.7 1-.6 2.8 2.1 1.7-2.1 1.7.6 2.8-2.7 1-1 2.7-2.8-.6L12 21.2l-1.2-2.6-2.8.6-1-2.7-2.7-1 .6-2.8L2.8 12l2.1-1.7-.6-2.8 2.7-1 1-2.7 2.8.6L12 2.8z"/></symbol>
+    <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M9.5 9.5V20"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 17l9 5 9-5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+    <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7.5" width="18" height="12.5" rx="2.5"/><path d="M8.5 7.5V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.5M3 13h18"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.8 20a6.2 6.2 0 0 1 12.4 0"/><path d="M16 5.6a3.5 3.5 0 0 1 0 5.8M17.8 14.6a6.2 6.2 0 0 1 3.4 5.4"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 2.8h8l4 4V21.2H6V2.8z"/><path d="M14 2.8v4h4M9 12h6M9 15.5h6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5S4 15.3 4 9.9A4.4 4.4 0 0 1 12 7.4a4.4 4.4 0 0 1 8 2.5c0 5.4-8 10.6-8 10.6z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  </defs>
+</svg>
+
+<nav>
+  <div class="container nav-inner">
+    <a href="#" class="logo">
+      <span class="logo-mark"><svg viewBox="0 0 24 24"><path d="M9 8.5a4.5 4.5 0 1 0 0 7"/><path d="M17 8.5a4.5 4.5 0 1 0 0 7"/></svg></span>
+      Creators Enterprise
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#technologies">Technologies</a></li>
+      <li><a href="#clients">Clients</a></li>
+      <li><a href="#testimonials">Testimonials</a></li>
+      <li><a href="#contact" class="btn btn-accent nav-cta">Connect with Sales</a></li>
+    </ul>
+  </div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="hero-kicker"><span class="dot"></span>A decade of staffing &amp; placement excellence</span>
+      <h1>Proven talent.<br><span class="grad-wrap"><span class="grad">Delivered globally.</span></span></h1>
+      <p>Creators Enterprise is a full-stack staffing partner supplying hand-picked, trained technology professionals across the US and India, with deep expertise in Healthcare and Insurance.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn btn-accent">Talk to our sales team <svg class="icon" style="width:16px;height:16px"><use href="#i-arrow"/></svg></a>
+        <a href="#services" class="btn btn-ghost">Explore services</a>
+      </div>
+      <div class="hero-tags">
+        <span class="tag"><svg class="icon"><use href="#i-heart"/></svg>Healthcare domain</span>
+        <span class="tag"><svg class="icon"><use href="#i-shield"/></svg>Insurance domain</span>
+        <span class="tag"><svg class="icon"><use href="#i-globe"/></svg>US &amp; India markets</span>
+        <span class="tag"><svg class="icon"><use href="#i-check"/></svg>Zero fake profiles</span>
+      </div>
+    </div>
+
+    <!-- Illustrative shortlist / vetting-funnel visual -->
+    <div class="hero-visual" role="img" aria-label="Illustration of a candidate shortlist: three verified, vetted profiles ranked by match score, with a sourcing-to-shortlist funnel underneath.">
+      <div class="hv-card hv-main" aria-hidden="true">
+        <div class="hv-head">
+          <div>
+            <div class="hv-role">Senior Data Engineer · Databricks</div>
+            <div class="hv-meta">Healthcare payer platform · US &amp; India</div>
+          </div>
+          <span class="hv-live"><span class="dot"></span>Shortlist</span>
+        </div>
+
+        <div class="hv-row">
+          <div class="hv-av">DE</div>
+          <div class="hv-info">
+            <div class="hv-name">Candidate A <svg class="icon"><use href="#i-check"/></svg></div>
+            <div class="hv-skills">Spark · Delta Lake · 8 yrs · ID verified</div>
+          </div>
+          <div class="hv-score"><div class="hv-pct">96%</div><div class="hv-bar"><i style="width:96%"></i></div></div>
+        </div>
+        <div class="hv-row">
+          <div class="hv-av">ML</div>
+          <div class="hv-info">
+            <div class="hv-name">Candidate B <svg class="icon"><use href="#i-check"/></svg></div>
+            <div class="hv-skills">MLflow · Python · 6 yrs · ID verified</div>
+          </div>
+          <div class="hv-score"><div class="hv-pct">91%</div><div class="hv-bar"><i style="width:91%"></i></div></div>
+        </div>
+        <div class="hv-row">
+          <div class="hv-av">CL</div>
+          <div class="hv-info">
+            <div class="hv-name">Candidate C <svg class="icon"><use href="#i-check"/></svg></div>
+            <div class="hv-skills">AWS · Lakehouse · 7 yrs · ID verified</div>
+          </div>
+          <div class="hv-score"><div class="hv-pct">88%</div><div class="hv-bar"><i style="width:88%"></i></div></div>
+        </div>
+
+        <div class="hv-funnel">
+          <div class="hv-stage"><div class="hv-stage-num">1,240</div><div class="hv-stage-label">Sourced</div></div>
+          <div class="hv-stage"><div class="hv-stage-num">86</div><div class="hv-stage-label">Screened</div></div>
+          <div class="hv-stage"><div class="hv-stage-num">12</div><div class="hv-stage-label">Vetted</div></div>
+          <div class="hv-stage"><div class="hv-stage-num is-accent">3</div><div class="hv-stage-label">Shortlist</div></div>
+        </div>
+      </div>
+
+      <div class="hv-card hv-float hv-float-a" aria-hidden="true">
+        <span class="hv-fi"><svg class="icon"><use href="#i-shield"/></svg></span>
+        <div>
+          <div class="hv-float-t">100% identity-verified</div>
+          <div class="hv-float-s">Fake profiles filtered out</div>
+        </div>
+      </div>
+
+      <div class="hv-card hv-float hv-float-b" aria-hidden="true">
+        <span class="hv-fi"><svg class="icon"><use href="#i-cycle"/></svg></span>
+        <div>
+          <div class="hv-float-t">Rapid time-to-shortlist</div>
+          <div class="hv-float-s">Job created → panel ready</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat">
+        <div class="stat-num" data-to="10" data-suffix="+">10<em>+</em></div>
+        <div class="stat-label">Years of experience</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" data-to="20000" data-compact="true" data-suffix="+">20K<em>+</em></div>
+        <div class="stat-label">Global talent pool</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" data-to="650" data-suffix="+">650<em>+</em></div>
+        <div class="stat-label">College network</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" data-to="350" data-suffix="+">350<em>+</em></div>
+        <div class="stat-label">Professional organizations</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" data-to="50" data-suffix="+">50<em>+</em></div>
+        <div class="stat-label">Workforce strength</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <span class="eyebrow reveal">Who we are</span>
+    <h2 class="section-title reveal">More than staffing.<br>A talent partner.</h2>
+    <p class="section-sub reveal">Headquartered in Noida, India, with a team of around 50 specialists, Creators Enterprise has spent over a decade connecting world-class technology professionals with leading enterprises worldwide.</p>
+    <div class="grid-3">
+      <div class="card reveal">
+        <div class="card-icon"><svg class="icon"><use href="#i-target"/></svg></div>
+        <h3>Domain-focused expertise</h3>
+        <p>We specialize in Healthcare and Insurance, so our recruiters speak your industry's language, from claims platforms and payer systems to compliance-heavy healthcare IT.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon"><svg class="icon"><use href="#i-globe"/></svg></div>
+        <h3>Global talent network</h3>
+        <p>Access to 20,000+ professionals globally, powered by a network of 600 colleges and 300 professional organizations. When you need talent fast, we already know where to find it.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon"><svg class="icon"><use href="#i-shield"/></svg></div>
+        <h3>Quality you can trust</h3>
+        <p>We're known for quality results. Our multi-stage verification funnel systematically removes fake and misrepresented profiles. Every candidate you meet is the real deal.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" style="background:var(--bg-soft);">
+  <div class="container">
+    <span class="eyebrow reveal">What we do</span>
+    <h2 class="section-title reveal">Full-stack hiring, end to end.</h2>
+    <p class="section-sub reveal">We don't just fill seats. We own the entire hiring lifecycle, from the moment a job is created to the day the offer is signed.</p>
+    <div class="grid-3">
+      <div class="card reveal">
+        <div class="card-icon"><svg class="icon"><use href="#i-cycle"/></svg></div>
+        <h3>End-to-end hiring</h3>
+        <p>Job description creation, sourcing, screening, technical assessment, interview coordination, and offer negotiation. One accountable partner for the entire funnel.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon"><svg class="icon"><use href="#i-grad"/></svg></div>
+        <h3>Talent grooming &amp; training</h3>
+        <p>We don't just find talent; we groom it. We train professionals hands-on in niche technologies, so you get proven, deployment-ready candidates, not just promising resumes.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon"><svg class="icon"><use href="#i-spark"/></svg></div>
+        <h3>RFP &amp; strategic sales support</h3>
+        <p>Engage us for RFP responses and strategic sales conversations around Agentic AI and GenAI solutions. We bring both the talent and the solution narrative.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:58px;">
+      <h3 style="margin-bottom:8px;font-size:1.25rem;letter-spacing:-0.02em;">Our end-to-end process</h3>
+      <p style="color:var(--muted);font-size:.94rem;margin-bottom:24px;">Five stages. One accountable partner.</p>
+      <div class="process">
+        <div class="step reveal"><div class="step-num">01</div><h4>Job creation</h4><p>We help define the role, skills matrix, and job description.</p></div>
+        <div class="step reveal"><div class="step-num">02</div><h4>Sourcing</h4><p>We tap our 20K+ verified global talent pool and partner networks.</p></div>
+        <div class="step reveal"><div class="step-num">03</div><h4>Screening &amp; vetting</h4><p>Multi-stage technical and identity verification removes fake profiles.</p></div>
+        <div class="step reveal"><div class="step-num">04</div><h4>Interviews</h4><p>We coordinate panels, schedules, and feedback loops end to end.</p></div>
+        <div class="step reveal"><div class="step-num">05</div><h4>Offer negotiation</h4><p>We close the loop: compensation, notice periods, and onboarding.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECHNOLOGIES -->
+<section id="technologies">
+  <div class="container">
+    <span class="eyebrow reveal">Technology coverage</span>
+    <h2 class="section-title reveal">Talent across the modern enterprise stack.</h2>
+    <p class="section-sub reveal">Our trained and verified professionals cover the technologies enterprises need most today.</p>
+    <div class="tech-grid">
+      <div class="tech-card reveal"><div class="tech-icon"><svg class="icon"><use href="#i-code"/></svg></div><div><h4>Java</h4><p>Core Java, Spring Boot, microservices, enterprise backend engineering.</p></div></div>
+      <div class="tech-card reveal"><div class="tech-icon"><svg class="icon"><use href="#i-terminal"/></svg></div><div><h4>Python</h4><p>Backend development, data engineering, automation, AI/ML workloads.</p></div></div>
+      <div class="tech-card reveal"><div class="tech-icon"><svg class="icon"><use href="#i-db"/></svg></div><div><h4>Databases</h4><p>SQL &amp; NoSQL: Oracle, PostgreSQL, MySQL, MongoDB, warehousing.</p></div></div>
+      <div class="tech-card reveal"><div class="tech-icon"><svg class="icon"><use href="#i-cloud"/></svg></div><div><h4>Cloud</h4><p>AWS, GCP, and Azure: architecture, migration, DevOps, administration.</p></div></div>
+      <div class="tech-card reveal"><div class="tech-icon"><svg class="icon"><use href="#i-bot"/></svg></div><div><h4>Agentic AI</h4><p>LangChain, LangGraph, LangSmith: building and operating agent systems.</p></div></div>
+      <div class="tech-card reveal"><div class="tech-icon"><svg class="icon"><use href="#i-cog"/></svg></div><div><h4>ServiceNow</h4><p>ITSM, ITOM, custom app development, platform administration.</p></div></div>
+      <div class="tech-card reveal"><div class="tech-icon"><svg class="icon"><use href="#i-layout"/></svg></div><div><h4>Frontend</h4><p>Angular and React: modern, responsive enterprise web applications.</p></div></div>
+    </div>
+    <div class="databricks reveal">
+      <div class="databricks-icon"><svg class="icon" style="width:26px;height:26px"><use href="#i-layers"/></svg></div>
+      <div class="databricks-body">
+        <h3>Databricks dedicated hiring</h3>
+        <p>We run a dedicated hiring practice for Databricks and its partner network, sourcing certified data engineers, ML engineers, and Lakehouse specialists for partner implementations.</p>
+      </div>
+      <a href="#contact" class="btn">Hire Databricks talent</a>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section id="clients" class="center" style="background:var(--bg-soft);">
+  <div class="container">
+    <span class="eyebrow reveal">Trusted by</span>
+    <h2 class="section-title reveal">Clients who rely on us.</h2>
+    <p class="section-sub reveal">Global IT leaders trust Creators Enterprise to deliver verified, deployment-ready talent at scale.</p>
+    <div class="logo-marquee">
+      <div class="marquee-track" id="clientTrack">
+        <span class="client-pill"><img class="client-logo" src="https://cdn.simpleicons.org/tcs/6e7781" alt="" loading="lazy" onerror="this.remove()">TCS</span>
+        <span class="client-pill"><img class="client-logo" src="https://cdn.simpleicons.org/hcl/6e7781" alt="" loading="lazy" onerror="this.remove()">HCL</span>
+        <span class="client-pill"><img class="client-logo" src="https://cdn.simpleicons.org/infosys/6e7781" alt="" loading="lazy" onerror="this.remove()">Infosys</span>
+        
+        <span class="client-pill"><img class="client-logo" src="https://cdn.simpleicons.org/wipro/6e7781" alt="" loading="lazy" onerror="this.remove()">Wipro</span>
+        <span class="client-pill">Capgemini</span>
+        
+        <span class="client-pill"><img class="client-logo" src="https://cdn.simpleicons.org/accenture/6e7781" alt="" loading="lazy" onerror="this.remove()">Accenture</span>
+      </div>
+    </div>
+    <p class="marquee-note">Serving global IT services and consulting organizations across the US and India.</p>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <span class="eyebrow reveal">Testimonials</span>
+    <h2 class="section-title reveal">What our partners say.</h2>
+    <div class="grid-3" style="margin-top:48px;">
+      <div class="t-card reveal">
+        <div class="t-quote-mark"><svg viewBox="0 0 24 24"><path d="M4 12c0-4 2.5-7 6-8l.8 1.6C8.5 6.8 7.2 8.5 7 10.3c.3-.1.7-.2 1.1-.2 1.9 0 3.3 1.4 3.3 3.4S9.9 17 7.8 17C5.5 17 4 15.1 4 12zm9 0c0-4 2.5-7 6-8l.8 1.6c-2.3 1.2-3.6 2.9-3.8 4.7.3-.1.7-.2 1.1-.2 1.9 0 3.3 1.4 3.3 3.4S18.9 17 16.8 17c-2.3 0-3.8-1.9-3.8-5z"/></svg></div>
+        <p class="t-quote">We had struggled for months to find genuine Agentic AI engineers; most profiles in the market simply didn't hold up in interviews. Creators sent us four candidates; we hired three. Their vetting process is the real differentiator.</p>
+        <div class="t-person">
+          <div class="t-avatar">RM</div>
+          <div><div class="t-name">Rajesh Menon</div><div class="t-role">Delivery Head, Healthcare Vertical at a Global IT Services Firm</div></div>
+        </div>
+      </div>
+      <div class="t-card reveal">
+        <div class="t-quote-mark"><svg viewBox="0 0 24 24"><path d="M4 12c0-4 2.5-7 6-8l.8 1.6C8.5 6.8 7.2 8.5 7 10.3c.3-.1.7-.2 1.1-.2 1.9 0 3.3 1.4 3.3 3.4S9.9 17 7.8 17C5.5 17 4 15.1 4 12zm9 0c0-4 2.5-7 6-8l.8 1.6c-2.3 1.2-3.6 2.9-3.8 4.7.3-.1.7-.2 1.1-.2 1.9 0 3.3 1.4 3.3 3.4S18.9 17 16.8 17c-2.3 0-3.8-1.9-3.8-5z"/></svg></div>
+        <p class="t-quote">What sets Creators apart is that they own the entire cycle. From writing the JD to closing offer negotiations, we barely had to lift a finger. We scaled a 25-person insurance platform team in under eight weeks.</p>
+        <div class="t-person">
+          <div class="t-avatar">SK</div>
+          <div><div class="t-name">Sarah Kellerman</div><div class="t-role">VP of Talent Acquisition at a US Insurance Technology Company</div></div>
+        </div>
+      </div>
+      <div class="t-card reveal">
+        <div class="t-quote-mark"><svg viewBox="0 0 24 24"><path d="M4 12c0-4 2.5-7 6-8l.8 1.6C8.5 6.8 7.2 8.5 7 10.3c.3-.1.7-.2 1.1-.2 1.9 0 3.3 1.4 3.3 3.4S9.9 17 7.8 17C5.5 17 4 15.1 4 12zm9 0c0-4 2.5-7 6-8l.8 1.6c-2.3 1.2-3.6 2.9-3.8 4.7.3-.1.7-.2 1.1-.2 1.9 0 3.3 1.4 3.3 3.4S18.9 17 16.8 17c-2.3 0-3.8-1.9-3.8-5z"/></svg></div>
+        <p class="t-quote">The Databricks engineers Creators placed with us came pre-trained and hands-on from day one. It's rare to find a staffing partner that actually grooms talent instead of just forwarding resumes.</p>
+        <div class="t-person">
+          <div class="t-avatar">AP</div>
+          <div><div class="t-name">Ankit Prasad</div><div class="t-role">Director of Data Engineering at a Databricks Partner Firm</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="container">
+    <div class="contact-wrap">
+      <div>
+        <span class="eyebrow reveal">Get in touch</span>
+        <h2 class="section-title reveal">Let's build your team.</h2>
+        <p class="section-sub reveal">Whether you need verified niche-technology talent, end-to-end hiring support, or a strategic partner for Agentic AI and GenAI RFPs, our sales team is ready.</p>
+        <div class="info-item">
+          <div class="info-icon"><svg class="icon"><use href="#i-pin"/></svg></div>
+          <div><h4>Headquarters</h4><p>Noida, Uttar Pradesh, India</p></div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon"><svg class="icon"><use href="#i-globe"/></svg></div>
+          <div><h4>Markets served</h4><p>United States &amp; India, with global delivery capability</p></div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon"><svg class="icon"><use href="#i-brief"/></svg></div>
+          <div><h4>Engage us for</h4><p>Staffing &amp; placement · Talent training · Databricks partner hiring · Agentic AI / GenAI RFPs &amp; strategic sales</p></div>
+        </div>
+      </div>
+      <form id="salesForm">
+        <h3>Connect with our sales team</h3>
+        <div class="form-row">
+          <div><label for="name">Full name *</label><input type="text" id="name" required placeholder="Jane Doe"></div>
+          <div><label for="company">Company *</label><input type="text" id="company" required placeholder="Acme Corp"></div>
+        </div>
+        <div class="form-row">
+          <div><label for="email">Work email *</label><input type="email" id="email" required placeholder="jane@acme.com"></div>
+          <div><label for="phone">Phone</label><input type="tel" id="phone" placeholder="+1 555 000 0000"></div>
+        </div>
+        <label for="interest">I'm interested in *</label>
+        <select id="interest" required>
+          <option value="">Select an option…</option>
+          <option>Staffing &amp; Placement (US)</option>
+          <option>Staffing &amp; Placement (India)</option>
+          <option>Databricks / Partner Network Hiring</option>
+          <option>Agentic AI / GenAI: RFP or Strategic Sales</option>
+          <option>Talent Training &amp; Grooming Programs</option>
+          <option>Other</option>
+        </select>
+        <label for="message">How can we help?</label>
+        <textarea id="message" rows="4" placeholder="Tell us about your hiring needs, timelines, and tech stack…"></textarea>
+        <button type="submit" class="btn">Send message</button>
+        <p class="form-note">Submitting opens your email client with the details pre-filled. Our sales team responds within one business day.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="logo-mark"><svg viewBox="0 0 24 24"><path d="M9 8.5a4.5 4.5 0 1 0 0 7"/><path d="M17 8.5a4.5 4.5 0 1 0 0 7"/></svg></span>
+      Creators Enterprise
+    </div>
+    <div>Noida, India · Staffing &amp; Placement Since 2015 · Healthcare · Insurance · <a href="#contact">Contact Sales</a></div>
+  </div>
+</footer>
+
+<script>
+  // mailto form
+  document.getElementById('salesForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('name').value;
+    var company = document.getElementById('company').value;
+    var email = document.getElementById('email').value;
+    var phone = document.getElementById('phone').value;
+    var interest = document.getElementById('interest').value;
+    var message = document.getElementById('message').value;
+    var subject = encodeURIComponent('Sales Inquiry: ' + company + ' (' + interest + ')');
+    var body = encodeURIComponent(
+      'Name: ' + name + '\n' +
+      'Company: ' + company + '\n' +
+      'Email: ' + email + '\n' +
+      'Phone: ' + (phone || 'N/A') + '\n' +
+      'Interest: ' + interest + '\n\n' +
+      'Message:\n' + (message || 'N/A')
+    );
+    window.location.href = 'mailto:anilbajpai1987@gmail.com?subject=' + subject + '&body=' + body;
+  });
+
+  // animated stat counters
+  (function(){
+    var nums = document.querySelectorAll('.stat-num[data-to]');
+    if(!nums.length) return;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function render(el, value){
+      var out = el.dataset.compact === 'true'
+        ? Math.round(value / 1000) + 'K'
+        : Math.round(value).toLocaleString('en-US');
+      var suffix = el.dataset.suffix;
+      el.innerHTML = out + (suffix ? '<em>' + suffix + '</em>' : '');
+    }
+
+    function countUp(el, delay){
+      var to = parseFloat(el.dataset.to), dur = 2400, start = null;
+      function step(ts){
+        if(start === null) start = ts;
+        var p = Math.min((ts - start) / dur, 1);
+        // easeInOutCubic: settles in gently instead of snapping
+        var eased = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+        render(el, to * eased);
+        if(p < 1) requestAnimationFrame(step);
+      }
+      setTimeout(function(){ requestAnimationFrame(step); }, delay);
+    }
+
+    if(reduce) return;                                // leave final values in place
+    nums.forEach(function(el){ render(el, 0); });     // reset only once JS is confirmed
+
+    var counter = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(!en.isIntersecting) return;
+        var i = Array.prototype.indexOf.call(nums, en.target);
+        countUp(en.target, i * 110);   // slight stagger across the row
+        counter.unobserve(en.target);
+      });
+    }, {threshold:.5});
+    nums.forEach(function(el){ counter.observe(el); });
+  })();
+
+  // scroll reveal
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add('visible'); obs.unobserve(en.target); }
+    });
+  }, {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){
+    // stagger each item against its siblings so grids cascade instead of popping
+    var sibs = Array.prototype.filter.call(el.parentNode.children, function(c){
+      return c.classList.contains('reveal');
+    });
+    el.style.transitionDelay = (Math.min(sibs.indexOf(el), 5) * 75) + 'ms';
+    obs.observe(el);
+  });
+
+  // duplicate the client logos so the marquee loops seamlessly
+  (function(){
+    var track = document.getElementById('clientTrack');
+    if(!track) return;
+    Array.prototype.slice.call(track.children).forEach(function(pill){
+      var clone = pill.cloneNode(true);
+      clone.classList.add('dupe');
+      clone.setAttribute('aria-hidden', 'true');
+      track.appendChild(clone);
+    });
+  })();
+
+  // nav lifts off the page once you scroll + reading-progress bar
+  var navEl = document.querySelector('nav');
+  var bar = document.getElementById('scrollProgress');
+  function onScroll(){
+    navEl.classList.toggle('scrolled', window.scrollY > 8);
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(window.scrollY / max, 1) : 0) + ')';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll, {passive:true});
+  onScroll();
+
+  // highlight the nav link for whichever section is on screen
+  (function(){
+    var links = document.querySelectorAll('.nav-links a:not(.btn)');
+    if(!links.length) return;
+    var spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(!en.isIntersecting) return;
+        links.forEach(function(a){
+          a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id);
+        });
+      });
+    }, {rootMargin:'-45% 0px -50% 0px', threshold:0});
+    document.querySelectorAll('section[id]').forEach(function(s){ spy.observe(s); });
+  })();
+</script>
+</body>
+</html>
