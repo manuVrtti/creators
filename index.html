@@ -228,6 +228,15 @@
   .client-pill:hover{color:var(--ink);border-color:#d8dce1;box-shadow:var(--shadow-md);transform:translateY(-3px);}
   .client-logo{width:24px;height:24px;object-fit:contain;opacity:.7;transition:opacity .25s;}
   .client-pill:hover .client-logo{opacity:1;}
+  /* Partner logos: grey at rest, own colours on hover. multiply drops the
+     white box some logos carry; the DAStek mark is white, so it is drawn as
+     a dark silhouette instead. */
+  .partner-logo{display:block;width:auto;max-width:none;mix-blend-mode:multiply;
+    filter:grayscale(1) contrast(1.1);opacity:.7;transition:filter .25s,opacity .25s;}
+  .client-pill:hover .partner-logo{filter:none;opacity:1;}
+  .partner-logo--knockout,.client-pill:hover .partner-logo--knockout{filter:brightness(0);mix-blend-mode:normal;}
+  .client-pill:hover .partner-logo--knockout{opacity:.9;}
+  .client-pill:has(.partner-logo){min-height:78px;}
   .marquee-note{text-align:center;font-size:.82rem;color:var(--muted);margin-top:34px;}
 
   @media(max-width:640px){.client-pill{padding:18px 30px;font-size:.98rem;margin-right:12px;}}
@@ -598,10 +607,10 @@
     <p class="section-sub reveal">We work alongside these companies to source, train and place verified, deployment-ready talent.</p>
     <div class="logo-marquee">
       <div class="marquee-track" id="clientTrack">
-        <span class="client-pill">NextGen Identity</span>
-        <span class="client-pill">DAStek Softwares</span>
-        <span class="client-pill">Digikraft 360</span>
-        <span class="client-pill">Multisoft Systems</span>
+        <span class="client-pill"><img class="partner-logo" src="partners/nextgen-identity.png" alt="NextGen Identity" width="846" height="300" style="height:31px"></span>
+        <span class="client-pill"><img class="partner-logo partner-logo--knockout" src="partners/dastek.png" alt="DAStek Softwares" width="191" height="76" style="height:38px"></span>
+        <span class="client-pill"><img class="partner-logo" src="partners/digikraft-360.png" alt="Digikraft 360" width="661" height="293" style="height:41px"></span>
+        <span class="client-pill"><img class="partner-logo" src="partners/multisoft.svg" alt="Multisoft Systems" width="200" height="70" style="height:32px"></span>
       </div>
     </div>
     <p class="marquee-note">Partnering with technology and services companies across the US and India.</p>
