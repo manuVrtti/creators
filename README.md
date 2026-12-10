@@ -12,9 +12,8 @@ Open the file in a browser, or serve the folder:
 npx serve .
 ```
 
-External requests are limited to the Inter webfont (Google Fonts) and client logo
-marks (Simple Icons CDN). Logo marks fail gracefully to text if the CDN is
-unreachable.
+External requests are limited to the Inter webfont (Google Fonts). Partner logos
+are served from `partners/`.
 
 ## Structure
 
@@ -36,4 +35,3 @@ All motion respects `prefers-reduced-motion`.
 - Port to React (components are already delineated section by section)
 - Replace the `mailto:` form handler with a real form endpoint
 - Add a mobile navigation menu (links are currently hidden below 860px)
-- Add partner logos (names only for now: NextGen Identity, DAStek Softwares, Digikraft 360, Multisoft Systems)
