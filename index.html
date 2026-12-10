@@ -226,6 +226,10 @@
   .product-offer .card-icon{flex:none;margin-bottom:0;width:42px;height:42px;}
   .product-offer h3{font-size:1.02rem;margin-bottom:6px;letter-spacing:-0.015em;}
   .product-offer p{color:var(--muted);font-size:.9rem;}
+  .product-offer{text-decoration:none;color:inherit;}
+  .product-cta{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:.88rem;font-weight:600;color:var(--accent);}
+  .product-cta .icon{width:15px;height:15px;transition:transform .25s cubic-bezier(.22,.8,.3,1);}
+  .product-offer:hover .product-cta .icon{transform:translateX(3px);}
   @media(max-width:860px){.product-panel{grid-template-columns:1fr;padding:28px 22px;gap:28px;}.product .section-title br{display:none;}}
 
   /* ---------- Clients ---------- */
@@ -611,7 +615,7 @@
         <h3>Databricks dedicated hiring</h3>
         <p>We run a dedicated hiring practice for Databricks and its partner network, sourcing certified data engineers, ML engineers, and Lakehouse specialists for partner implementations.</p>
       </div>
-      <a href="#contact" class="btn">Hire Databricks talent</a>
+      <a href="https://klymb.ai/join" class="btn" target="_blank" rel="noopener">Hire Databricks talent</a>
     </div>
   </div>
 </section>
@@ -629,18 +633,18 @@
         <a href="https://klymb.ai" class="btn btn-accent" target="_blank" rel="noopener">Visit klymb.ai <svg class="icon"><use href="#i-arrow"/></svg></a>
       </div>
       <div class="product-offers">
-        <div class="product-offer">
+        <a class="product-offer" href="https://www.klymb.ai/organizations" target="_blank" rel="noopener">
           <div class="card-icon"><svg class="icon"><use href="#i-users"/></svg></div>
-          <div><h3>Klymb for Organizations</h3><p>Hire with proctored skill tests, then upskill existing teams. Add your people, assign courses such as System Design and follow their progress.</p></div>
-        </div>
-        <div class="product-offer">
+          <div><h3>Klymb for Organizations</h3><p>Hire with proctored skill tests, then upskill existing teams. Add your people, assign courses such as System Design and follow their progress.</p><span class="product-cta">Get started <svg class="icon"><use href="#i-arrow"/></svg></span></div>
+        </a>
+        <a class="product-offer" href="https://www.klymb.ai/system-design" target="_blank" rel="noopener">
           <div class="card-icon"><svg class="icon"><use href="#i-layers"/></svg></div>
-          <div><h3>System Design course</h3><p>A 21-day course in Hinglish that explains system design through apps people use every day, like Swiggy, WhatsApp and UPI, with interview cheat sheets and real company questions.</p></div>
-        </div>
-        <div class="product-offer">
+          <div><h3>System Design course</h3><p>A 21-day course in Hinglish that explains system design through apps people use every day, like Swiggy, WhatsApp and UPI, with interview cheat sheets and real company questions.</p><span class="product-cta">Register <svg class="icon"><use href="#i-arrow"/></svg></span></div>
+        </a>
+        <a class="product-offer" href="https://www.klymb.ai/challenges/claude" target="_blank" rel="noopener">
           <div class="card-icon"><svg class="icon"><use href="#i-bot"/></svg></div>
-          <div><h3>Free Claude AI Bootcamp</h3><p>A 10-day bootcamp for engineers to learn to build with Claude AI: one scoped task a day, shipped in public.</p></div>
-        </div>
+          <div><h3>Free Claude AI Bootcamp</h3><p>A bootcamp for engineers to learn to build with Claude AI: one scoped task a day, shipped in public.</p><span class="product-cta">Register <svg class="icon"><use href="#i-arrow"/></svg></span></div>
+        </a>
       </div>
     </div>
   </div>
