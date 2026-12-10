@@ -24,6 +24,7 @@ are served from `partners/`.
 | About        | Three positioning cards                                       |
 | Services     | Service cards + the five-stage hiring process                 |
 | Technologies | Tech coverage grid + Databricks hiring practice banner        |
+| Product      | Klymb.ai, our learning platform, with three offerings + link  |
 | Partners     | Continuous marquee of current partners, pauses on hover       |
 | Testimonials | Three quote cards                                             |
 | Contact      | Sales form (currently a `mailto:` handler) + company details  |
