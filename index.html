@@ -212,6 +212,22 @@
   .step h4{font-size:.95rem;margin-bottom:5px;letter-spacing:-0.01em;}
   .step p{font-size:.83rem;color:var(--muted);line-height:1.5;}
 
+  /* ---------- Product (Klymb.ai) ---------- */
+  .product{border-top:1px solid var(--hair);}
+  .product-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:44px;align-items:center;
+    background:var(--bg-soft);border:1px solid var(--hair);border-radius:var(--radius);padding:44px;margin-top:28px;}
+  .product-logo{display:block;height:34px;width:auto;margin-bottom:22px;}
+  .product-intro p{color:var(--muted);font-size:1.02rem;margin-bottom:14px;}
+  .product-intro .product-note{font-size:.92rem;margin-bottom:26px;}
+  .product-offers{display:grid;gap:14px;}
+  .product-offer{display:flex;gap:18px;align-items:flex-start;background:#fff;border:1px solid var(--hair);border-radius:14px;padding:22px 24px;
+    transition:box-shadow .25s,transform .25s,border-color .25s;}
+  .product-offer:hover{box-shadow:var(--shadow-md);transform:translateY(-2px);border-color:#d8dce1;}
+  .product-offer .card-icon{flex:none;margin-bottom:0;width:42px;height:42px;}
+  .product-offer h3{font-size:1.02rem;margin-bottom:6px;letter-spacing:-0.015em;}
+  .product-offer p{color:var(--muted);font-size:.9rem;}
+  @media(max-width:860px){.product-panel{grid-template-columns:1fr;padding:28px 22px;gap:28px;}.product .section-title br{display:none;}}
+
   /* ---------- Clients ---------- */
   .logo-marquee{position:relative;overflow:hidden;padding:6px 0;
     -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
@@ -382,6 +398,7 @@
       <li><a href="#about">About</a></li>
       <li><a href="#services">Services</a></li>
       <li><a href="#technologies">Technologies</a></li>
+      <li><a href="#product">Product</a></li>
       <li><a href="#partners">Partners</a></li>
       <li><a href="#testimonials">Testimonials</a></li>
       <li><a href="#contact" class="btn btn-accent nav-cta">Connect with Sales</a></li>
@@ -586,6 +603,36 @@
         <p>We run a dedicated hiring practice for Databricks and its partner network, sourcing certified data engineers, ML engineers, and Lakehouse specialists for partner implementations.</p>
       </div>
       <a href="#contact" class="btn">Hire Databricks talent</a>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT -->
+<section id="product" class="product">
+  <div class="container">
+    <span class="eyebrow reveal">Our product</span>
+    <h2 class="section-title reveal">Klymb.ai: AI and tech skills<br>you can prove.</h2>
+    <div class="product-panel reveal">
+      <div class="product-intro">
+        <img class="product-logo" src="product/klymb-logo.svg" alt="Klymb.ai" width="5235" height="808">
+        <p>Klymb.ai is our learning platform. It helps students, job seekers and working professionals build job-ready skills in AI and tech, and gives companies a way to hire and upskill on proven ability.</p>
+        <p class="product-note">Programs are made of real work, not lectures, and built by practitioners with experience at Amazon, Google and Microsoft.</p>
+        <a href="https://klymb.ai" class="btn btn-accent" target="_blank" rel="noopener">Visit klymb.ai <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="product-offers">
+        <div class="product-offer">
+          <div class="card-icon"><svg class="icon"><use href="#i-users"/></svg></div>
+          <div><h3>Klymb for Organizations</h3><p>Hire with proctored skill tests, then upskill existing teams. Add your people, assign courses such as System Design and follow their progress.</p></div>
+        </div>
+        <div class="product-offer">
+          <div class="card-icon"><svg class="icon"><use href="#i-layers"/></svg></div>
+          <div><h3>System Design course</h3><p>A 21-day course in Hinglish that explains system design through apps people use every day, like Swiggy, WhatsApp and UPI, with interview cheat sheets and real company questions.</p></div>
+        </div>
+        <div class="product-offer">
+          <div class="card-icon"><svg class="icon"><use href="#i-bot"/></svg></div>
+          <div><h3>Free Claude AI Bootcamp</h3><p>A 10-day bootcamp for engineers to learn to build with Claude AI: one scoped task a day, shipped in public.</p></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
