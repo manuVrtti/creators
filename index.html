@@ -382,7 +382,7 @@
       <li><a href="#about">About</a></li>
       <li><a href="#services">Services</a></li>
       <li><a href="#technologies">Technologies</a></li>
-      <li><a href="#clients">Clients</a></li>
+      <li><a href="#partners">Partners</a></li>
       <li><a href="#testimonials">Testimonials</a></li>
       <li><a href="#contact" class="btn btn-accent nav-cta">Connect with Sales</a></li>
     </ul>
@@ -591,24 +591,20 @@
 </section>
 
 <!-- CLIENTS -->
-<section id="clients" class="center" style="background:var(--bg-soft);">
+<section id="partners" class="center" style="background:var(--bg-soft);">
   <div class="container">
-    <span class="eyebrow reveal">Trusted by</span>
-    <h2 class="section-title reveal">Clients who rely on us.</h2>
-    <p class="section-sub reveal">Global IT leaders trust Creators Enterprise to deliver verified, deployment-ready talent at scale.</p>
+    <span class="eyebrow reveal">Our partners</span>
+    <h2 class="section-title reveal">Companies we partner with.</h2>
+    <p class="section-sub reveal">We work alongside these companies to source, train and place verified, deployment-ready talent.</p>
     <div class="logo-marquee">
       <div class="marquee-track" id="clientTrack">
-        <span class="client-pill"><img class="client-logo" src="https://cdn.simpleicons.org/tcs/6e7781" alt="" loading="lazy" onerror="this.remove()">TCS</span>
-        <span class="client-pill"><img class="client-logo" src="https://cdn.simpleicons.org/hcl/6e7781" alt="" loading="lazy" onerror="this.remove()">HCL</span>
-        <span class="client-pill"><img class="client-logo" src="https://cdn.simpleicons.org/infosys/6e7781" alt="" loading="lazy" onerror="this.remove()">Infosys</span>
-        
-        <span class="client-pill"><img class="client-logo" src="https://cdn.simpleicons.org/wipro/6e7781" alt="" loading="lazy" onerror="this.remove()">Wipro</span>
-        <span class="client-pill">Capgemini</span>
-        
-        <span class="client-pill"><img class="client-logo" src="https://cdn.simpleicons.org/accenture/6e7781" alt="" loading="lazy" onerror="this.remove()">Accenture</span>
+        <span class="client-pill">NextGen Identity</span>
+        <span class="client-pill">DAStek Softwares</span>
+        <span class="client-pill">Digikraft 360</span>
+        <span class="client-pill">Multisoft Systems</span>
       </div>
     </div>
-    <p class="marquee-note">Serving global IT services and consulting organizations across the US and India.</p>
+    <p class="marquee-note">Partnering with technology and services companies across the US and India.</p>
   </div>
 </section>
 
@@ -784,10 +780,22 @@
     obs.observe(el);
   });
 
-  // duplicate the client logos so the marquee loops seamlessly
+  // repeat the partner names until one set is wider than the strip, then
+  // duplicate that set so the marquee (which slides by -50%) loops seamlessly
   (function(){
     var track = document.getElementById('clientTrack');
     if(!track) return;
+    var originals = Array.prototype.slice.call(track.children);
+    var strip = track.parentNode;
+    var guard = 0;
+    while(track.scrollWidth < strip.clientWidth && guard++ < 10){
+      originals.forEach(function(pill){
+        var fill = pill.cloneNode(true);
+        fill.classList.add('dupe');
+        fill.setAttribute('aria-hidden', 'true');
+        track.appendChild(fill);
+      });
+    }
     Array.prototype.slice.call(track.children).forEach(function(pill){
       var clone = pill.cloneNode(true);
       clone.classList.add('dupe');
