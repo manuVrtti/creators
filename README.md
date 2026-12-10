@@ -25,7 +25,7 @@ unreachable.
 | About        | Three positioning cards                                       |
 | Services     | Service cards + the five-stage hiring process                 |
 | Technologies | Tech coverage grid + Databricks hiring practice banner        |
-| Clients      | Continuous logo marquee, pauses on hover                      |
+| Partners     | Continuous marquee of current partners, pauses on hover       |
 | Testimonials | Three quote cards                                             |
 | Contact      | Sales form (currently a `mailto:` handler) + company details  |
 
@@ -36,4 +36,4 @@ All motion respects `prefers-reduced-motion`.
 - Port to React (components are already delineated section by section)
 - Replace the `mailto:` form handler with a real form endpoint
 - Add a mobile navigation menu (links are currently hidden below 860px)
-- Confirm the client list; only companies that are actual clients should be listed
+- Add partner logos (names only for now: NextGen Identity, DAStek Softwares, Digikraft 360, Multisoft Systems)
